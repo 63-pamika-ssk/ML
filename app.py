@@ -14,7 +14,6 @@ from design import (
 
 st.set_page_config(
     page_title="ReefSnap AI",
-    page_icon="🐠",
     layout="wide"
 )
 
