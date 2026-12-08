@@ -21,6 +21,25 @@ st.set_page_config(
 # Apply website CSS
 st.html("<style>" + CSS + "</style>")
 
+st.html("""
+<style>
+
+/* Hide broken upload icon */
+[data-testid="stFileUploaderDropzone"] button
+[data-testid="stIconMaterial"] {
+    display: none !important;
+}
+
+/* Fix upload button typography */
+[data-testid="stFileUploaderDropzone"] button {
+    font-family: 'DM Sans', 'Noto Sans Thai', sans-serif !important;
+    min-width: 110px !important;
+    white-space: nowrap !important;
+    padding: 10px 18px !important;
+}
+
+</style>
+""")
 
 @st.cache_resource
 def load_model():
@@ -109,6 +128,7 @@ with left:
 
 
 with right:
+    st.html('<div style="height: 35px;"></div>')
     if run and img is not None:
         try:
             with st.spinner("กำลังวิเคราะห์ภาพ..."):
