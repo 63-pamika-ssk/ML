@@ -128,7 +128,7 @@ with left:
 
 
 with right:
-    st.html('<div style="height: 35px;"></div>')
+    st.html('<div style="height: 30px;"></div>')
     if run and img is not None:
         try:
             with st.spinner("กำลังวิเคราะห์ภาพ..."):
