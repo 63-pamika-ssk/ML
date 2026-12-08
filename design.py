@@ -20,10 +20,27 @@ a.header-anchor {
     display: none !important;
     visibility: hidden !important;
 }
+
+/* CSS เดิม รวมถึงส่วนซ่อนไอคอนรูปโซ่ */
+
+/* ==============================
+   ReefSnap UI Refinement
+   ============================== */
+
+/* วาง CSS ชุดใหม่ทั้งหมดตรงนี้ */
+
+/* Spacing around identification section */
+.stApp [data-testid="stFileUploader"] {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+}
+
+'''.replace('OCEAN',asset('ocean.webp'))
+
 '''.replace('OCEAN',asset('ocean.webp'))
 def section(content): return '<div class="rs">'+content+'</div>'
 def hero():
- return section(f'''<section id="home" class="hero"><nav><a class="logo" href="#home">ReefSnap<em> AI</em></a><div class="navlinks"><a href="#about">About</a><a href="#species">Species</a><a href="#performance">AI model</a><a href="#identify">Identify</a></div><a class="pill" href="#identify">Try ReefSnap ↗</a></nav>{fish('amphiprion_ocellaris','hero-fish left')}{fish('pomacanthus_imperator','hero-fish right')}{fish('chromis_viridis','hero-fish small')}<div class="hero-copy"><div class="eyebrow">An AI-powered underwater field guide</div><h1>Reef<i>Snap</i><br>AI</h1><p>ดำดิ่งสู่โลกใต้ทะเล ทำความรู้จักปลาแนวปะการังจากภาพถ่าย<br>ด้วยเทคโนโลยี Deep Learning</p><a class="pill" href="#identify">สำรวจและจำแนกปลา ↓</a></div><div class="scrollnote">SCROLL TO EXPLORE &nbsp; ↓</div></section>''')
+ return section(f'''<section id="home" class="hero"><nav><a class="logo" href="#home">ReefSnap<em> AI</em></a><div class="navlinks"><a href="#about">About</a><a href="#species">Species</a><a href="#performance">AI model</a><a href="#identify">Identify</a></div></nav>{fish('amphiprion_ocellaris','hero-fish left')}{fish('pomacanthus_imperator','hero-fish right')}{fish('chromis_viridis','hero-fish small')}<div class="hero-copy"><div class="eyebrow">An AI-powered underwater field guide</div><h1>Reef<i>Snap</i><br>AI</h1><p>ดำดิ่งสู่โลกใต้ทะเล ทำความรู้จักปลาแนวปะการังจากภาพถ่าย<br>ด้วยเทคโนโลยี Deep Learning</p><a class="pill" href="#identify">สำรวจและจำแนกปลา ↓</a></div></section>''')
 def about():
  return section(f'''<section id="about" class="wrap intro"><div class="art">{fish('scarus_ghobban')}</div><div><div class="eyebrow">01 / beneath the surface</div><h2>Get to know<br>the reef.</h2><div class="rule"></div><p class="copy">ReefSnap AI คือระบบจำแนกชนิดปลาแนวปะการังจากภาพถ่าย สำหรับผู้ที่สนใจโลกใต้ทะเลและนักดำน้ำมือใหม่ พัฒนาด้วย MobileNetV2 และ Fine-tuning เพื่อช่วยให้การเรียนรู้ความหลากหลายทางทะเลเป็นเรื่องง่ายขึ้น</p><div class="stats"><div><b>{len(CLASSES):02d}</b><small>FISH SPECIES</small></div><div><b>{META['test_accuracy']:.2%}</b><small>TEST ACCURACY</small></div><div><b>2,400</b><small>DATASET IMAGES</small></div></div><a class="pill" href="#identify">ลองจำแนกปลาของคุณ ↗</a></div></section>''')
 def identify():
